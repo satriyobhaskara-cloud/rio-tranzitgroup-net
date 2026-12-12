@@ -1,0 +1,7 @@
+<svg class="mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="11" fill="#ffbd3e"/>
+  <g fill="none" stroke="#0b1b30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="11" y="9" width="18" height="21" rx="4"/>
+    <path d="M11 14h18M11 22h18M8 16v4m24-4v4M14 30v2m12-2v2M15 26h1m8 0h1"/>
+  </g>
+</svg>

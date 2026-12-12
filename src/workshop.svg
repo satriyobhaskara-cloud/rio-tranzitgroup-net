@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 610" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#c0e8ff" stop-opacity=".26"/><stop offset="1" stop-color="#86c9ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="paint" x2=".1" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#bfd3ea"/>
+    </linearGradient>
+    <linearGradient id="wind" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#38648a"/><stop offset="1" stop-color="#10243f"/>
+    </linearGradient>
+    <linearGradient id="ochre" x2=".9" y2=".2">
+      <stop stop-color="#e48a16"/><stop offset=".55" stop-color="#ffb532"/><stop offset="1" stop-color="#ffde74"/>
+    </linearGradient>
+    <radialGradient id="pool"><stop stop-color="#427bb1" stop-opacity=".42"/><stop offset="1" stop-color="#3e83bc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shine"><stop stop-color="#cbfaff" stop-opacity=".9"/><stop offset=".25" stop-color="#87dcff" stop-opacity=".4"/><stop offset="1" stop-color="#2986e0" stop-opacity="0"/></radialGradient>
+    <pattern id="slats" width="100" height="18" patternUnits="userSpaceOnUse"><path d="M0 1H100" stroke="#98c6ff" stroke-opacity=".15" stroke-width="1.8"/></pattern>
+    <pattern id="warning" width="20" height="20" patternTransform="rotate(42)" patternUnits="userSpaceOnUse"><rect width="10" height="20" fill="#101e32"/></pattern>
+    <g id="wheel">
+      <circle cx="8" r="47" fill="#060f1d"/><circle r="46" fill="#0d1b2f" stroke="#293d58" stroke-width="2"/>
+      <circle r="35" stroke="#243857" stroke-width="3"/><circle r="28" fill="#9eb6cf" stroke="#edf6ff" stroke-width="3"/>
+      <circle r="21" stroke="#405574" stroke-width="6" stroke-dasharray="6 7.2"/>
+      <circle r="11" fill="#e0edfa"/><circle r="7" fill="#708eaf"/>
+    </g>
+    <g id="lamp">
+      <path d="M-59 61H59L185 485H-185Z" fill="url(#light)"/>
+      <path d="M-38 14V50m76-36v36" stroke="#526d8c" stroke-width="3"/>
+      <rect x="-70" y="48" width="140" height="14" rx="4" fill="#102039"/>
+      <rect x="-62" y="57" width="124" height="6" rx="3" fill="#eafaff"/>
+      <ellipse cy="60" rx="99" ry="15" fill="url(#shine)" opacity=".55"/>
+    </g>
+    <g id="post">
+      <rect x="-7" y="154" width="36" height="337" rx="4" fill="#995318"/>
+      <rect x="-7" y="154" width="26" height="337" rx="3" fill="url(#ochre)"/>
+      <path d="M19 155v335" stroke="#ffe28d" stroke-width="2"/>
+      <rect x="-1" y="177" width="9" height="254" rx="3" fill="#94501b"/>
+      <path d="M4 180v248" stroke="#422f20" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M-15 479H37L44 493H-21Z" fill="#fcac2d"/>
+      <path d="M-21 493H44v8h-65z" fill="#995318"/>
+      <rect x="-7" y="438" width="26" height="34" fill="url(#warning)"/>
+      <path d="M-6 158H20" stroke="#ffe8ab" stroke-width="3"/>
+    </g>
+  </defs>
+  <!-- Workshop walls and lighting -->
+  <ellipse cx="419" cy="488" rx="410" ry="119" fill="url(#pool)"/>
+  <g stroke="#739ec9" opacity=".22" stroke-width="2">
+    <path d="M50 111H770M7 443H803M75 111V443M750 111V443M140 112V75H700V111M405 75v52"/>
+    <path d="M110 419V139H717V419M28 189H76M26 208H75M749 186H798M749 206H800"/>
+    <path d="M41 110l56-40h625l57 40M83 110l57-40 45 40 55-40 47 40 61-40 57 40 56-40 55 40 61-40 54 40 65-40 41 40"/>
+    <path d="M118 446 0 508m246-62L86 560m242-114-80 126m282-126 82 126m5-126 150 106m-36-105 83 45M55 517H780" opacity=".55"/>
+  </g>
+  <path d="M116 145H710V435H116Z" fill="url(#slats)"/>
+  <use href="#lamp" x="244"/><use href="#lamp" x="563"/>
+  <ellipse cx="422" cy="483" rx="337" ry="37" fill="#050f20" opacity=".64"/>
+  <path d="m191 491 255 32 236-45M129 517l302 39 296-68" stroke="#e6a135" stroke-width="3" opacity=".62" stroke-dasharray="27 14"/>
+  <use href="#post" transform="translate(733 14) scale(.94)"/>
+  <path d="M733 404H577L531 424H723Z" fill="#c47720"/>
+  <path d="M739 396H596l-25 11H739z" fill="#ffc44d"/>
+  <!-- Chassis and wheels -->
+  <path d="M150 325 710 318 704 382 547 428 159 374Z" fill="#08101f"/>
+  <use href="#wheel" transform="translate(652 378) scale(.78 .88)"/>
+  <use href="#wheel" transform="translate(216 365) scale(.74 .86)"/>
+  <use href="#wheel" transform="translate(478 399) scale(.94 1.05)"/>
+  <!-- Coach side -->
+  <path d="M144 208Q144 188 162 184L523 130Q543 127 561 132L689 166Q710 171 711 192L715 366Q716 388 699 392L570 423Q554 427 534 422L528 421L528 398Q526 343 479 340Q427 338 427 398V409L256 388V368Q255 321 215 320Q177 320 177 369V377L149 374Q141 373 141 360Z" fill="url(#paint)"/>
+  <path d="M144 210 534 155Q552 152 563 166L566 303 143 292Z" fill="#0c1b30"/>
+  <path d="M159 204 530 152" stroke="#8faecc" stroke-width="4"/>
+  <g fill="url(#wind)">
+    <path d="M152 221q0-5 6-6l38-5v69h-44Z"/>
+    <path d="M202 209 249 203V280L202 279Z"/>
+    <path d="M256 202 306 195V281L256 280Z"/>
+    <path d="M313 194 370 186V282L313 281Z"/>
+    <path d="M378 185 443 176V283L378 282Z"/>
+    <path d="M452 175 522 165Q533 164 534 177L536 285 452 283Z"/>
+  </g>
+  <g fill="#a8dffd" opacity=".14">
+    <path d="M163 219 192 215 155 269V231ZM206 211l18-2-18 27ZM268 205l36-5-45 68V220ZM317 199l16-3-16 24ZM381 189l55-7-55 84ZM455 179l25-3-25 39Z"/>
+  </g>
+  <path d="m143 300 408 14v20l-411-22Z" fill="url(#ochre)"/>
+  <path d="m143 317 265 14 54-31 87 3v5l-72-3-62 45-274-20Z" fill="#244677"/>
+  <path d="M143 359 176 363M257 370 426 388M528 401l29 4" stroke="#849fbe" stroke-width="5"/>
+  <path d="M261 381V339m67 49v-45m92 54v-48" stroke="#809cb7" stroke-width="1.6"/>
+  <path d="m286 350 17 1m48 3 20 2" stroke="#627f9e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M154 343h14m-14 5h14m-14 5h14" stroke="#405574" stroke-width="2"/>
+  <path d="M141 310h8v21h-8z" fill="#fc645f"/>
+  <!-- Front glass, destination display, mirrors and bumper -->
+  <path d="M549 131 687 166Q711 171 712 198L716 366Q717 387 701 392L566 424Q556 426 547 424Z" fill="#9ebad6"/>
+  <path d="M547 141 687 175Q704 179 705 198L710 319 553 341 544 165Z" fill="#08162a"/>
+  <path d="M559 188 697 209 701 305 565 320Z" fill="url(#wind)"/>
+  <path d="M564 193 628 203 568 290ZM652 206 675 209 592 313 576 315Z" fill="#caedff" opacity=".16"/>
+  <path d="M566 314 627 282m-4 26 51-28m-93 32 24 1m35-7 20-3" stroke="#0b1c30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M561 160 686 186 689 202 561 183Z" fill="#142439"/>
+  <g fill="#ffbf48" transform="matrix(1 .185 0 1 576 166)">
+    <text x="0" y="13" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">AUCKLAND</text>
+  </g>
+  <path d="M551 176 515 184 514 207M704 197l21-3 3 18" stroke="#0a1425" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="502" y="199" width="22" height="46" rx="7" fill="#111e33" stroke="#52708f" stroke-width="2"/>
+  <rect x="719" y="207" width="17" height="37" rx="6" fill="#101d30"/>
+  <path d="m550 330 162-19 2 60-160 32z" fill="#ebf4ff"/>
+  <path d="m550 330 163-19v13l-161 22z" fill="#f6ac2a"/>
+  <path d="M555 364 711 338v25l-155 31Z" fill="#193458"/>
+  <path d="M606 367 672 355m-66 19 66-12" stroke="#557392" stroke-width="3"/>
+  <path d="m552 400 160-32v9q0 8-12 11l-134 31-14-1Z" fill="#223c5d"/>
+  <path d="m562 368 34-6v12l-33 6ZM681 349l24-4v11l-24 5Z" fill="#e8ffff"/>
+  <ellipse cx="580" cy="370" rx="62" ry="40" fill="url(#shine)"/><ellipse cx="694" cy="351" rx="44" ry="34" fill="url(#shine)"/>
+  <path d="m616 391 38-8v12l-38 9Z" fill="#ffcd64"/>
+  <!-- Hoist and equipment -->
+  <path d="M278 389H406L383 408H278Z" fill="#ba6f1d"/>
+  <path d="m283 384 124 4-10 8-116-3Z" fill="#ffca50"/>
+  <use href="#post" transform="translate(287 9)"/>
+  <rect x="273" y="288" width="31" height="52" rx="5" fill="#324966" stroke="#77869b" stroke-width="2"/>
+  <circle cx="288" cy="302" r="5" fill="#fa6b52"/><circle cx="288" cy="321" r="5" fill="#7dbdd4"/>
+  <g transform="translate(66 394)">
+    <path d="M4 90v12m108-12v12" stroke="#081321" stroke-width="11" stroke-linecap="round"/>
+    <rect width="126" height="93" rx="5" fill="#9c3f34"/>
+    <path d="M0 0h103v93H0Z" fill="#dd5441"/>
+    <rect x="-5" y="-6" width="136" height="10" rx="3" fill="#455a76"/>
+    <path d="M7 25H96M7 46H96M7 67H96" stroke="#903934" stroke-width="3"/>
+    <path d="M20 11H83M20 32H83M20 53H83M20 74H83" stroke="#ffd4ac" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10-7v-23h28v23m7 0v-13h15v13" fill="#95adc5"/>
+  </g>
+  <path d="M628 486h60m-48-1 13-36h12l14 36m-21-37v-15m-9 0h19" stroke="#ed9a24" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M305 529h58m36-20h21m172 27h68M54 516h92m411 37h34" stroke="#90caff" stroke-opacity=".34" stroke-width="3" stroke-linecap="round"/>
+</svg>
