@@ -36,7 +36,9 @@ body { background:var(--paper); color:var(--ink) }
 .page h3 { margin:22px 0 10px }
 .lede { margin:0 0 22px; font-size:16px }
 .two { grid-template-columns:3fr 2fr; gap:28px; align-items:start }
-ol.st { list-style:none; padding:0; margin:0; counter-reset:steps }
+/* The embedded invoice guide also uses .st for its two-column step rows. */
+ol.st { display:block; list-style:none; padding:0; margin:0; counter-reset:steps }
+ol.st:not(:last-child)::after { content:none }
 ol.st li { counter-increment:steps; position:relative; padding:14px 0 14px 50px; border-bottom:1px solid #e3e8f0; min-height:56px }
 ol.st li::before { content:counter(steps); position:absolute; left:0; top:11px; width:34px; height:34px; border-radius:10px; background:var(--c,var(--night)); color:white; font-weight:750; display:grid; place-items:center }
 ol.st li.ask::before { background:#ad2934 }
@@ -69,6 +71,10 @@ pre { background:white; padding:14px; border-radius:8px; font:inherit; white-spa
   #out { padding:6px 10px; font-size:13px }
   .w { width:calc(100% - 28px) }
   .stats div,.strip div { font-size:13px; padding:8px 4px }
+}
+@media(max-width:390px) {
+  #exflow .mini { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #exflow .mini div { padding:10px 12px; min-height:76px }
 }
 /* Support handbook blocks supplied by the signed-in content service. */
 .hero,.card { padding:24px; margin:24px 0; border-radius:18px; color:white; background:#142e50 }

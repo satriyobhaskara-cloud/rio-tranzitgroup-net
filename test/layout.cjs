@@ -34,7 +34,10 @@ async function check() {
             initializeApp(){}, auth:()=>localAuth,
             firestore:()=>({collection:()=>({doc:key=>({get:async()=>({
               exists:key!=='run',data:()=>({
-                html:'<div class="view" id="home"><a href="#exflow">Review</a></div><div class="view" id="exflow"><span data-live="n"></span><button data-run>Test</button></div>',
+                html:'<div class="view" id="home"><a href="#exflow">Review</a></div>' +
+                  '<div class="view" id="exflow"><style>.st{display:grid;grid-template-columns:44px 1fr}.st:not(:last-child):after{content:""}</style>' +
+                  '<span data-live="n"></span><button data-run>Test</button><a href="#receipt">Receipt</a></div>' +
+                  '<div class="view" id="receipt"><ol class="st"><li>First</li><li>Second</li></ol><p>Note</p></div>',
                 json:'{"n":42}'
               })
             })})})})
@@ -47,6 +50,11 @@ async function check() {
         await page.locator('#home.on a').click();
         await page.locator('#exflow.on').waitFor();
         assert.equal(await page.locator('[data-live]').innerText(),'42');
+        await fits();
+        await page.locator('a[href="#receipt"]').click();
+        const steps = page.locator('#receipt.on ol.st');
+        assert.equal(await steps.evaluate(el=>getComputedStyle(el).display),'block');
+        assert.equal(await steps.evaluate(el=>getComputedStyle(el,'::after').content),'none');
         await fits();
       }
       assert.deepEqual(errors,[]);
