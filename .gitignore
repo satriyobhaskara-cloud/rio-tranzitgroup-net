@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+dist/
+preview/
+private/
+*.local.*
+*.log
+test-results/
