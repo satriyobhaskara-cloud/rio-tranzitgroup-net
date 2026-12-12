@@ -16,7 +16,7 @@ Open `preview/index.html` in a browser. Select **Preview handbook** to try the t
 ## Edit the site
 
 - [Entrance](src/entrance.html) and [entrance styles](src/entrance.css) control the sign-in page.
-- [Workshop illustration](src/workshop.svg), [brand mark](src/mark.svg), [8 STARS favicon](src/star.svg) and [shared styles](src/base.css) define the visual identity.
+- [Workshop illustration](src/workshop.svg), [brand mark](src/mark.svg), [star artwork](src/star.png), [favicon](src/star.svg) and [shared styles](src/base.css) define the visual identity.
 - [Handbook shell](src/handbook.html) and [handbook styles](src/handbook.css) frame the authenticated content.
 - [Sample content](src/preview.html) appears only in the offline preview.
 

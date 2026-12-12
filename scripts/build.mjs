@@ -18,9 +18,9 @@ if (!preview) {
     throw Error('Use the web app configuration for '+project);
   config = {projectId:project,authDomain:sdk.authDomain,appId:sdk.appId,apiKey:sdk.apiKey};
 }
-const star = read('star.svg').trim().replace(/>\s+</g, '><');
+const starPng = readFileSync(join(root,'src','star.png')).toString('base64');
 const favicon = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' +
-  Buffer.from(star.replace('width="24" height="24"', 'width="32" height="32"')).toString('base64') + '">';
+  Buffer.from(read('star.svg')).toString('base64') + '">';
 const output = {};
 for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html']]) {
   const entrance = name === 'entrance';
@@ -28,7 +28,8 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
     .replace('/* base */', () => read('base.css'))
     .replace('/* '+name+' */', () => read(name+'.css'))
     .replace('<!-- favicon -->', () => favicon)
-    .replace('<!-- star -->', () => star)
+    .replace('/* star-png */', () => 'url("data:image/png;base64,'+starPng+'")')
+    .replace('<!-- stars -->', () => '<i class="star" aria-hidden="true"></i>'.repeat(8))
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- workshop -->', () => read('workshop.svg'));
   let runtime = '';

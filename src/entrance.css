@@ -12,8 +12,14 @@ body {
 h1 { font-size:clamp(46px,5.8vw,84px); line-height:1.05; letter-spacing:-.055em; font-weight:800; margin:24px 0 20px }
 h1 span { display:block; white-space:nowrap; font-size:.81em; line-height:1.12; color:var(--gold); margin-top:.04em }
 p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd; max-width:33ch; text-wrap:pretty }
-.guide span { display:inline-flex; align-items:center; gap:.32em; margin-left:.1em; white-space:nowrap; color:#fff; font-weight:700; letter-spacing:.035em; vertical-align:bottom }
-.guide .star { width:1.13em; height:1.13em }
+.guide { display:flex; align-items:center; gap:.65em; width:fit-content; white-space:nowrap }
+.guide span { display:inline-flex; gap:.16em; align-items:center }
+/* Mask the white canvas around the original, unscaled star artwork. */
+.guide .star {
+  width:1.23em; aspect-ratio:568/572; flex:none;
+  background:/* star-png */ center/100% 100% no-repeat;
+  clip-path:polygon(49.30% 6.65%,65.14% 36.1%,97% 40.65%,74.28% 63.24%,78.87% 97.19%,49.30% 81.42%,19.72% 97.19%,24.2% 63.24%,1.55% 40.65%,33.45% 36.1%);
+}
 .btn {
   width:min(100%,325px); display:flex; align-items:center; justify-content:center; gap:13px;
   margin-top:35px; min-height:58px; padding:14px; color:white; font-weight:650;
