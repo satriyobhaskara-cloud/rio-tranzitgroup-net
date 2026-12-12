@@ -17,10 +17,21 @@ for (const file of ['index.html','handbook.html']) {
     assert.ok(html.includes('id="'+section+'"') && html.includes('href="#'+section+'"'));
   }
   if (!input) continue;
-  const original = read(input,file);
+  const inputConfig = JSON.parse(read(input));
   const result = read(root,'dist',file);
-  const scripts = original.slice(original.indexOf('<script src='),original.lastIndexOf('</script>')+9);
-  assert.ok(result.includes(scripts),'Runtime changed in '+file);
+  const config = JSON.parse(result.match(/const config = (\{[^}]+\});/)[1]);
+  assert.equal(config.projectId,'rio-tranzitgroup-net');
+  assert.equal(config.authDomain,config.projectId+'.firebaseapp.com');
+  for (const field of ['projectId','appId','apiKey','authDomain'])
+    assert.ok(config[field]===inputConfig[field],field+' differs from the web app');
+  assert.match(result,/firebase\.initializeApp\(config,config\.projectId\)/);
+  assert.doesNotMatch(result,/ADMINS|@gmail\.com|\.doc\(['"](?:live|run)['"]\)|\.signInWithRedirect/);
+  if (file==='index.html') assert.match(result,/auth\.signInWithPopup/);
+  else {
+    assert.match(result,/doc\('main'\)\.get\(\{source:'server'\}\)/);
+    assert.match(result,/run requests are paused/);
+    assert.doesNotMatch(result,/\.(set|update|delete|add)\(/);
+  }
   assert.doesNotMatch(result,/Sample checklist|Exit preview|Preview handbook/);
   assert.ok(result.includes(file==='index.html'?'id="go"':'id="out"'));
   for (const [,js] of result.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(js);

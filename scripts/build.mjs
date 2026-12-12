@@ -6,10 +6,18 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => readFileSync(join(root,'src',name), 'utf8');
 const [, , mode, input] = process.argv;
 if (!['preview','release'].includes(mode) || (mode === 'release' && !input))
-  throw Error('Run node scripts/build.mjs preview or node scripts/build.mjs release /path/to/original-pages');
+  throw Error('Run node scripts/build.mjs preview or node scripts/build.mjs release /private/path/firebase-web.json');
 const preview = mode === 'preview';
 const dir = join(root, preview ? 'preview' : 'dist');
-if (!preview && resolve(input) === resolve(dir)) throw Error('Keep the original pages separate from dist.');
+const project = 'rio-tranzitgroup-net';
+let config;
+if (!preview) {
+  const sdk = JSON.parse(readFileSync(resolve(input),'utf8'));
+  if (sdk.projectId !== project || sdk.authDomain !== project+'.firebaseapp.com' ||
+      !/^1:[0-9]+:web:[a-f0-9]+$/.test(sdk.appId) || !/^[A-Za-z0-9_-]{30,60}$/.test(sdk.apiKey))
+    throw Error('Use the web app configuration for '+project);
+  config = {projectId:project,authDomain:sdk.authDomain,appId:sdk.appId,apiKey:sdk.apiKey};
+}
 const output = {};
 for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html']]) {
   const entrance = name === 'entrance';
@@ -39,15 +47,16 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
       </script>`;
     }
   } else {
-    // Preserve the deployed auth and Firestore scripts byte for byte.
-    const original = readFileSync(join(input,file),'utf8');
-    const start = original.indexOf('<script src="https://www.gstatic.com/firebasejs/');
-    const end = original.lastIndexOf('</script>');
-    if (start < 0 || end < start) throw Error('Missing Firebase runtime in '+file);
-    runtime = original.slice(start,end+9);
-    const expected = ['firebase.initializeApp(', 'ADMINS', 'onAuthStateChanged',
-      ...(entrance ? ['signInWithPopup', 'handbook'] : ['firebase.firestore()', 'data-run', 'hashchange'])];
-    if (!expected.every(token => runtime.includes(token))) throw Error('Review changed runtime in '+file);
+    if (entrance) {
+      html = html.replace('<a class="btn" id="go" href="/handbook">','<button class="btn" id="go" type="button" disabled>')
+        .replace('Sign in with Google</a>','<span>Sign in with Google</span></button>');
+    }
+    const modules = entrance ? ['app','auth'] : ['app','auth','firestore'];
+    runtime = modules.map(mod => '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-'+mod+'-compat.js"></script>').join('\n');
+    const handler = entrance ? 'signInPage' : 'handbookPage';
+    runtime += '<script>\n' + read(entrance ? 'login.js' : 'handbook.js') +
+      '\ntry {\n  const config = ' + JSON.stringify(config) + ';\n  const app = firebase.initializeApp(config,config.projectId);\n  ' + handler + '(app);\n' +
+      '} catch { document.getElementById("' + (entrance ? 'msg' : 'app') + '").textContent = "Could not connect. Check your connection and reload this page."; }\n</script>';
   }
   output[file] = html.replace('<!-- runtime -->', () => runtime);
 }

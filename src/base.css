@@ -19,3 +19,8 @@ a,button { -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
+@media(max-width:400px) {
+  .mast { gap:8px }
+  .identity { font-size:clamp(13px,4vw,16px); letter-spacing:-.4px; gap:6px; white-space:nowrap }
+  .identity .mark { width:30px; height:30px }
+}

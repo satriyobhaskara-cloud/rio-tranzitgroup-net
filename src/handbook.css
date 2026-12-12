@@ -91,3 +91,8 @@ pre { background:white; padding:14px; border-radius:8px; font:inherit; white-spa
   .hero { grid-template-columns:1fr; padding:18px }
   .strip { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
+.pause-notice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(20px,3vw,34px); background:var(--night); color:white; border-radius:18px }
+.pause-notice h2 { font-size:clamp(26px,3vw,36px); margin:0; line-height:1.2; letter-spacing:-.035em }
+.pause-notice p { margin:8px 0 0; color:#d0ddec; font-size:16px }
+.pause-notice strong { display:flex; align-items:center; gap:8px; border-radius:20px; padding:6px 12px; font-size:14px; background:#ffbd3e22; color:#ffda8c }
+.pause-notice strong::before { content:""; width:3px; height:11px; border-inline:3px solid currentColor }

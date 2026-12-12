@@ -21,7 +21,6 @@ p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd
 .btn:hover { transform:translateY(-2px); background:#eff5ff }
 .btn:active { transform:none }
 .btn:focus-visible { outline-color:var(--gold) }
-.btn:has(.google):not([href]) { opacity:.8 }
 #msg:not(:empty) { margin-top:16px; color:#ffc9ca; font-size:15px }
 .art { width:109%; margin-left:-4%; pointer-events:none }
 .art svg { display:block; width:100%; height:auto }
@@ -48,3 +47,5 @@ p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd
   .art { width:min(75%,40svh) }
   .stage { padding:8px 0 20px }
 }
+button.btn { border:none }
+button.btn:disabled { cursor:wait; opacity:.8 }

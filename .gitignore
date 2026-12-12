@@ -9,3 +9,5 @@ private/
 *.local.*
 *.log
 test-results/
+
+firebase-web.json
