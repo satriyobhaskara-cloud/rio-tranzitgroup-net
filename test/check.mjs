@@ -25,12 +25,8 @@ for (const file of ['index.html','handbook.html']) {
   assert.match(result,/class="identity"[^>]*>[\s\S]*?<\/svg>\s*AKL Workshop/);
   if (file==='index.html') {
     assert.match(result,/Welcome <span>AKL Workshop<\/span>/);
-    const guide = result.match(/<p class="guide">Guide to <span role="img" aria-label="eight stars">([\s\S]*?)<\/span><\/p>/);
-    assert.ok(guide);
-    assert.equal((guide[1].match(/<i class="star"/g)||[]).length,8);
-    const png = result.match(/data:image\/png;base64,([^"]+)/);
-    assert.ok(png && Buffer.from(png[1],'base64').equals(readFileSync(join(root,'src','star.png'))));
-    assert.doesNotMatch(guide[1], /8 STARS|Eight STARS/);
+    assert.ok(result.includes('<p class="guide">YOUR GUIDE TO</p>'));
+    assert.doesNotMatch(result, /eight stars|8 STARS|data:image\/png|class="star"/i);
     assert.match(result,/<text [^>]*>AKL Workshop<\/text>/);
     assert.match(result,/Auckland <time id="clock">/);
     assert.match(result,/<svg class="google"[^>]*>\s*<path fill="currentColor"/);

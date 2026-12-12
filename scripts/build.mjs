@@ -18,7 +18,6 @@ if (!preview) {
     throw Error('Use the web app configuration for '+project);
   config = {projectId:project,authDomain:sdk.authDomain,appId:sdk.appId,apiKey:sdk.apiKey};
 }
-const starPng = readFileSync(join(root,'src','star.png')).toString('base64');
 const favicon = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' +
   Buffer.from(read('star.svg')).toString('base64') + '">';
 const output = {};
@@ -28,8 +27,6 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
     .replace('/* base */', () => read('base.css'))
     .replace('/* '+name+' */', () => read(name+'.css'))
     .replace('<!-- favicon -->', () => favicon)
-    .replace('/* star-png */', () => 'url("data:image/png;base64,'+starPng+'")')
-    .replace('<!-- stars -->', () => '<i class="star" aria-hidden="true"></i>'.repeat(8))
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- workshop -->', () => read('workshop.svg'));
   let runtime = '';
