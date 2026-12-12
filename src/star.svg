@@ -1,0 +1,4 @@
+<svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+  <path fill="#ffbe42" d="m16 0 3.3 8.1L27.3 4.7 24 12.8 32 16l-8 3.2 3.3 8.1-8-3.4L16 32l-3.3-8.1-8 3.4L8 19.2 0 16l8-3.2-3.3-8.1 8 3.4Z"/>
+  <path fill="#ffe4a0" d="M16 0v16l-3.3-7.9ZM27.3 4.7 16 16l3.3-7.9ZM32 16H16l8-3.2ZM27.3 27.3 16 16l8 3.2ZM16 32V16l3.3 7.9ZM4.7 27.3 16 16l-3.3 7.9ZM0 16h16l-8 3.2ZM4.7 4.7 16 16l-8-3.2Z"/>
+</svg>

@@ -18,12 +18,17 @@ if (!preview) {
     throw Error('Use the web app configuration for '+project);
   config = {projectId:project,authDomain:sdk.authDomain,appId:sdk.appId,apiKey:sdk.apiKey};
 }
+const star = read('star.svg').trim().replace(/>\s+</g, '><');
+const favicon = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' +
+  Buffer.from(star.replace('width="24" height="24"', 'width="32" height="32"')).toString('base64') + '">';
 const output = {};
 for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html']]) {
   const entrance = name === 'entrance';
   let html = read(name+'.html')
     .replace('/* base */', () => read('base.css'))
     .replace('/* '+name+' */', () => read(name+'.css'))
+    .replace('<!-- favicon -->', () => favicon)
+    .replace('<!-- star -->', () => star)
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- workshop -->', () => read('workshop.svg'));
   let runtime = '';

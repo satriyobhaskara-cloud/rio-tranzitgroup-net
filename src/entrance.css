@@ -9,16 +9,21 @@ body {
 .introduction { position:relative; z-index:1 }
 .kicker { display:flex; align-items:center; gap:12px; font-size:12px; line-height:1.4; color:var(--gold); font-weight:750; letter-spacing:2px; text-transform:uppercase }
 .kicker::before { content:""; width:34px; height:2px; background:currentColor }
-h1 { font-size:clamp(52px,6.35vw,96px); line-height:1.015; letter-spacing:-.055em; font-weight:800; margin:24px 0 20px }
-h1 span { color:var(--gold) }
+h1 { font-size:clamp(46px,5.8vw,84px); line-height:1.05; letter-spacing:-.055em; font-weight:800; margin:24px 0 20px }
+h1 span { display:block; white-space:nowrap; font-size:.81em; line-height:1.12; color:var(--gold); margin-top:.04em }
 p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd; max-width:33ch; text-wrap:pretty }
+.guide span { display:inline-flex; align-items:center; gap:.32em; margin-left:.1em; white-space:nowrap; color:#fff; font-weight:700; letter-spacing:.035em; vertical-align:bottom }
+.guide .star { width:1.13em; height:1.13em }
 .btn {
   width:min(100%,325px); display:flex; align-items:center; justify-content:center; gap:13px;
-  margin-top:35px; min-height:58px; padding:14px; background:white; color:#0d1d33; font-weight:650;
-  border-radius:12px; text-decoration:none; box-shadow:0 6px 24px #020b1866;
-  transition:transform .18s,background .18s;
+  margin-top:35px; min-height:58px; padding:14px; color:white; font-weight:650;
+  background:linear-gradient(165deg,#ffffff17,transparent 62%),rgba(0,0,0,.52);
+  -webkit-backdrop-filter:blur(24px) saturate(150%); backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid #ffffff52; border-radius:16px; text-decoration:none;
+  box-shadow:inset 0 1px 0 #ffffff1c,0 8px 22px #0003;
+  transition:transform .18s,background-color .18s,border-color .18s;
 }
-.btn:hover { transform:translateY(-2px); background:#eff5ff }
+.btn:hover { transform:translateY(-2px); background-color:rgba(0,0,0,.72); border-color:#ffffff8c }
 .btn:active { transform:none }
 .btn:focus-visible { outline-color:var(--gold) }
 #msg:not(:empty) { margin-top:16px; color:#ffc9ca; font-size:15px }
@@ -31,8 +36,6 @@ p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd
   .kicker { justify-content:center; font-size:11px; letter-spacing:1.6px }
   .kicker:after { content:""; width:34px; height:2px; background:currentColor }
   h1 { font-size:clamp(43px,9.5vw,64px); margin:14px 0 }
-  h1 br { display:none }
-  h1 br+span { white-space:nowrap }
   p { margin:auto; font-size:17px }
   .btn { margin:24px auto 0; min-height:54px }
 }
@@ -40,12 +43,10 @@ p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd
   .local { font-size:0; gap:0 }
   .local time { font-size:12px; margin-left:6px }
   .local svg { width:14px }
-  h1 br { display:block }
-  h1 { font-size:clamp(43px,12.6vw,58px) }
+  h1 { font-size:clamp(40px,13vw,60px) }
 }
 @media(max-height:650px) and (max-width:800px) {
   .art { width:min(75%,40svh) }
   .stage { padding:8px 0 20px }
 }
-button.btn { border:none }
 button.btn:disabled { cursor:wait; opacity:.8 }

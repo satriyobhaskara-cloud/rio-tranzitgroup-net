@@ -19,6 +19,17 @@ for (const file of ['index.html','handbook.html']) {
   if (!input) continue;
   const inputConfig = JSON.parse(read(input));
   const result = read(root,'dist',file);
+  const icon = result.match(/<link rel="icon"[^>]*base64,([^"]+)"/);
+  assert.ok(icon && Buffer.from(icon[1],'base64').toString().includes('<svg class="star"'));
+  assert.match(result,/<title>[^<]*AKL Workshop/);
+  assert.match(result,/class="identity"[^>]*>[\s\S]*?<\/svg>\s*AKL Workshop/);
+  if (file==='index.html') {
+    assert.match(result,/Welcome <span>AKL Workshop<\/span>/);
+    assert.match(result,/<p class="guide">Your guide to <span><svg class="star"[\s\S]*?<\/svg>8 STARS<\/span><\/p>/);
+    assert.match(result,/<text [^>]*>AKL Workshop<\/text>/);
+    assert.match(result,/Auckland <time id="clock">/);
+    assert.match(result,/<svg class="google"[^>]*>\s*<path fill="currentColor"/);
+  }
   const config = JSON.parse(result.match(/const config = (\{[^}]+\});/)[1]);
   assert.equal(config.projectId,'rio-tranzitgroup-net');
   assert.equal(config.authDomain,config.projectId+'.firebaseapp.com');

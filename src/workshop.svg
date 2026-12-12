@@ -90,8 +90,8 @@
   <path d="M564 193 628 203 568 290ZM652 206 675 209 592 313 576 315Z" fill="#caedff" opacity=".16"/>
   <path d="M566 314 627 282m-4 26 51-28m-93 32 24 1m35-7 20-3" stroke="#0b1c30" stroke-width="4" stroke-linecap="round"/>
   <path d="M561 160 686 186 689 202 561 183Z" fill="#142439"/>
-  <g fill="#ffbf48" transform="matrix(1 .185 0 1 576 166)">
-    <text x="0" y="13" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">AUCKLAND</text>
+  <g fill="#ffbf48" transform="matrix(1 .18 0 1 624 186.5)">
+    <text text-anchor="middle" textLength="110" lengthAdjust="spacingAndGlyphs" font-family="monospace" font-size="14" font-weight="bold">AKL Workshop</text>
   </g>
   <path d="M551 176 515 184 514 207M704 197l21-3 3 18" stroke="#0a1425" stroke-linejoin="round" stroke-width="7"/>
   <rect x="502" y="199" width="22" height="46" rx="7" fill="#111e33" stroke="#52708f" stroke-width="2"/>
