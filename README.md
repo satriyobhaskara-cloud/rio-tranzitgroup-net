@@ -16,6 +16,7 @@ Open `preview/index.html` in a browser. Select **Preview handbook** to try the t
 ## Edit the site
 
 - [Entrance](src/entrance.html) and [entrance styles](src/entrance.css) control the sign-in page.
+- The [Auckland clock](src/clock.html) appears at the right of the shared header on every page. It follows Pacific/Auckland daylight saving time and refreshes when a tab reopens.
 - [Workshop illustration](src/workshop.svg), [brand mark](src/mark.svg), [favicon](src/star.svg) and [shared styles](src/base.css) define the visual identity.
 - [Handbook shell](src/handbook.html) and [handbook styles](src/handbook.css) frame the authenticated content.
 - [Launchpad navigation](src/launchpad.js) and [launchpad styles](src/launchpad.css) are shared by the preview and signed-in pages. Summary numbers count guide steps and checks, never live records.

@@ -3,8 +3,6 @@ body {
   min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
 }
 .mast { border-bottom:1px solid #ffffff1a }
-.local { display:flex; gap:9px; align-items:center; color:#b5c7db; font-size:14px; font-weight:500 }
-.local time { color:#fff; font-variant-numeric:tabular-nums; font-weight:650 }
 .stage { flex:1; display:grid; grid-template-columns:40% 60%; align-items:center; padding-block:5vh 12vh }
 .introduction { position:relative; z-index:1 }
 .kicker { display:flex; align-items:center; gap:12px; font-size:12px; line-height:1.4; color:var(--gold); font-weight:750; letter-spacing:2px; text-transform:uppercase }
@@ -39,9 +37,6 @@ p { margin:0; font-size:clamp(17px,1.45vw,21px); line-height:1.55; color:#bacbdd
   .btn { margin:24px auto 0; min-height:54px }
 }
 @media(max-width:540px) {
-  .local { font-size:0; gap:0 }
-  .local time { font-size:12px; margin-left:6px }
-  .local svg { width:14px }
   h1 { font-size:clamp(40px,13vw,60px) }
 }
 @media(max-height:650px) and (max-width:800px) {

@@ -94,6 +94,28 @@ async function checkCalls(page,reads = [],popups = []) {
   });
 }
 
+async function checkClock(page,expected) {
+  const mast = page.locator('.mast');
+  const local = mast.locator('.local');
+  const city = mast.locator('.local > span');
+  const time = local.locator('time#clock');
+  assert.equal(await page.locator('#clock').count(),1);
+  assert.ok(await city.isVisible() && await time.isVisible(),'Auckland and its time must both be visible');
+  assert.equal((await city.innerText()).trim(),'Auckland');
+  assert.ok(await city.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>0),'Auckland label is hidden');
+  assert.equal((await time.innerText()).trim().replace(/\s+/g,' '),expected);
+  const [header,clock] = await Promise.all([mast.boundingBox(),local.boundingBox()]);
+  const right = box => box.x+box.width;
+  assert.ok(Math.abs(right(header)-right(clock))<2,'Clock must align to the right of the header');
+  const signOut = page.locator('#out');
+  if (await signOut.count()) {
+    const out = await signOut.boundingBox();
+    assert.ok(out,'Sign-out button must remain visible');
+    assert.ok(right(out)<=clock.x || right(clock)<=out.x ||
+      out.y+out.height<=clock.y || clock.y+clock.height<=out.y,'Clock overlaps the sign-out button');
+  }
+}
+
 async function checkHandbook(page,width,fits,release) {
   const routes = ['exflow','receipt','stock','rules'];
   async function active(id) {
@@ -136,7 +158,12 @@ async function check() {
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined});
   try {
     for (const [width,height] of [[320,568],[390,844],[768,1024],[820,780],[1440,900]]) {
-      const page = await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+      const page = await browser.newPage({viewport:{width,height},reducedMotion:'reduce',timezoneId:'UTC'});
+      // A UTC browser and fixed summer/winter instants catch device-time and fixed-offset clocks.
+      const [instant,expected] = width === 390 || width === 820
+        ? ['2026-07-10T11:42:00Z','11:42 PM']
+        : ['2026-01-10T22:32:00Z','11:32 AM'];
+      await page.clock.setFixedTime(new Date(instant));
       page.setDefaultTimeout(4000);
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -150,13 +177,17 @@ async function check() {
         }
         return route.abort();
       });
-      const fits = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),'Overflow at '+width);
+      const fits = async () => {
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),'Overflow at '+width);
+        await checkClock(page,expected);
+      };
       await page.goto(pageURL('preview','index.html'));
       await fits();
       await page.locator('#go').click();
       await checkHandbook(page,width,fits,false);
       await page.locator('#out').click();
       await page.locator('#go').waitFor();
+      await fits();
       if (process.argv.includes('--release')) {
         await page.addInitScript(mockFirebase);
         await page.goto(localSite+'?signedOut');

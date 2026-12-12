@@ -7,8 +7,14 @@ import { Script } from 'node:vm';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const read = (...args) => readFileSync(join(...args),'utf8');
 const input = process.argv[2];
+function checkClock(html) {
+  assert.equal(html.match(/id="clock"/g)?.length,1);
+  assert.match(html,/<span>Auckland<\/span>\s*<time id="clock">/);
+  assert.match(html,/timeZone: 'Pacific\/Auckland'/);
+}
 for (const file of ['index.html','handbook.html']) {
   const html = read(root,'preview',file);
+  checkClock(html);
   assert.doesNotMatch(html,/firebase|ADMINS|<[^>]*data-run|https?:\/\/(?!www.w3.org)/i);
   assert.doesNotMatch(html,/<!-- (runtime|workshop|mark) -->/);
   for (const [,js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(js);
@@ -19,6 +25,7 @@ for (const file of ['index.html','handbook.html']) {
   if (!input) continue;
   const inputConfig = JSON.parse(read(input));
   const result = read(root,'dist',file);
+  checkClock(result);
   const icon = result.match(/<link rel="icon"[^>]*base64,([^"]+)"/);
   assert.ok(icon && Buffer.from(icon[1],'base64').toString().includes('<svg class="star"'));
   assert.match(result,/<title>[^<]*AKL Workshop/);
@@ -28,7 +35,6 @@ for (const file of ['index.html','handbook.html']) {
     assert.ok(result.includes('<p class="guide">YOUR GUIDE TO</p>'));
     assert.doesNotMatch(result, /eight stars|8 STARS|data:image\/png|class="star"/i);
     assert.match(result,/<text [^>]*>AKL Workshop<\/text>/);
-    assert.match(result,/Auckland <time id="clock">/);
     assert.match(result,/<svg class="google"[^>]*>\s*<path fill="currentColor"/);
   }
   const config = JSON.parse(result.match(/const config = (\{[^}]+\});/)[1]);

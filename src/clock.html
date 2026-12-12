@@ -1,0 +1,23 @@
+<div class="local">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+  <span>Auckland</span> <time id="clock"></time>
+</div>
+<script>
+  (() => {
+    const clock = document.getElementById('clock');
+    const nzTime = new Intl.DateTimeFormat('en-NZ', {
+      timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    let timer;
+    function showTime() {
+      clearTimeout(timer);
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = nzTime.format(now).toUpperCase().replaceAll('.', '');
+      timer = setTimeout(showTime, 60000 - now.getTime() % 60000);
+    }
+    showTime();
+    window.addEventListener('pageshow', showTime);
+    document.addEventListener('visibilitychange', showTime);
+  })();
+</script>

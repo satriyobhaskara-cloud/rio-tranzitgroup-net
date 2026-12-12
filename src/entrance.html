@@ -10,11 +10,10 @@
   <style>/* base *//* entrance */</style>
 </head>
 <body>
-  <header class="mast wrap">
-    <div class="identity"><!-- mark -->AKL Workshop</div>
-    <div class="local">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
-      Auckland <time id="clock"></time>
+  <header class="top">
+    <div class="mast wrap">
+      <div class="identity"><!-- mark -->AKL Workshop</div>
+      <!-- clock -->
     </div>
   </header>
   <main class="wrap stage">
@@ -32,13 +31,6 @@
     </section>
     <div class="art" aria-hidden="true"><!-- workshop --></div>
   </main>
-  <script>
-    const clock = document.getElementById('clock');
-    const nzTime = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', hour12: true });
-    function showTime() { clock.textContent = nzTime.format(new Date()).toUpperCase(); }
-    showTime();
-    setInterval(showTime, 10000);
-  </script>
   <!-- runtime -->
 </body>
 </html>

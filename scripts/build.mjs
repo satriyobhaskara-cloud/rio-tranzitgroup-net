@@ -29,6 +29,7 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
     .replace('/* launchpad */', () => read('launchpad.js'))
     .replace('<!-- favicon -->', () => favicon)
     .replace('<!-- mark -->', () => read('mark.svg'))
+    .replace('<!-- clock -->', () => read('clock.html'))
     .replace('<!-- workshop -->', () => read('workshop.svg'));
   let runtime = '';
   if (preview) {
