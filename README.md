@@ -11,7 +11,7 @@ node scripts/build.mjs preview
 node test/check.mjs
 ```
 
-Open `preview/index.html` in a browser. Select **Preview handbook** to try Alpha, Bravo, Echo, Romeo, Sierra and Whiskey. Choose **Show sample** on either inbox or review short pasted examples in your browser. Use **Exit preview** to return. The preview builds with Node alone.
+Open `preview/index.html` in a browser. Select **Preview handbook** to try Alpha, Bravo, Echo, Foxtrot, Romeo, Sierra and Whiskey. Choose **Show sample** on either inbox or review short pasted examples in your browser. Use **Exit preview** to return. The preview builds with Node alone.
 
 ## Dashboard behaviour
 
@@ -20,6 +20,7 @@ Open `preview/index.html` in a browser. Select **Preview handbook** to try Alpha
 | Alpha | Shared workshop Inbox |
 | Bravo | Personal work Inbox |
 | Echo | ExFlow invoices |
+| Foxtrot | Fix Panel Insurance Accident Repair |
 | Romeo | PO receipting |
 | Sierra | Stock orders |
 | Whiskey | Workshop rules |
@@ -29,6 +30,16 @@ The [mail dashboard](src/mail.js) offers sample messages and local review of up 
 The [Outlook client](src/outlook.js) requires an approved single-tenant Microsoft Entra SPA registration. Register the production origin with the exact path `/outlook-callback` and request delegated Graph Mail.Read and Mail.Read.Shared only. The protected handbook document can contain an `outlook` map with `tenantId`, `alpha`, `bravo`, `alphaHash` and `bravoHash`. Each hash is the lowercase SHA-256 hex digest of its trimmed, lowercased email address. Include the approved public `clientId` only after provisioning. Keep the account list, application settings and mail out of source control. No client secret is used.
 
 Without a client ID the website shows **Setup needed**. With one, explicit Microsoft sign-in is required per inbox. Read permission comes from Microsoft. The app checks the signed-in work account and tenant before retrieving the folder totals and newest 50 previews. The open dashboard refreshes every two minutes while visible. Disconnect, reload or sign out to clear its in-memory review. A failed request removes the live results.
+
+## Foxtrot repairs
+
+Open **Foxtrot → New repair**. Enter a fleet number or registration, then use Next to advance from Damage report through Quote / Panel Quote and On Progress to Panel Insurance Report. Stage buttons let you review another section. Check **Save at stage** before saving. You can print the final report or save it as PDF. Printing makes no submission.
+
+- **Download file** exports the current draft as a readable JSON file. Keep it in an approved private location. **Open file** validates the file and creates a separate draft without the original cloud record ID. Use the board to edit an existing cloud record.
+- **Save to cloud** is available only in the signed-in release. The [repair store](src/repair-store.js) queries up to 50 records at a time from the server. Search covers loaded records. Load older records as needed. Use Refresh for changes made by another administrator. A transaction checks the saved revision to avoid overwriting a newer edit. A conflict leaves the draft available for download.
+- The [editor](src/foxtrot.js) stores evidence references as text. Files, email contents and images are not uploaded. No automatic cloud save or database delete is provided. Download or save before leaving. The [print styles](src/foxtrot.css) show only the report.
+
+The deployment requires private Firestore rules for the separate `foxtrotRepairs` collection. Restrict reads, creates and updates to the verified workshop accounts, validate the v1 fields and require a server timestamp and consecutive revision. Reject deletes and nested documents. Keep account identifiers and deployed rules outside public Git.
 
 ## Edit the site
 
@@ -45,7 +56,7 @@ For optional browser checks, install Playwright and Chromium in a development en
 
 [Google sign-in](src/login.js) and the [handbook](src/handbook.js) use one named Firebase app. The project ID, app name and public label all use `rio-tranzitgroup-net`. The sign-in handler is on `rio-tranzitgroup-net.firebaseapp.com`. Configure Google authentication and the production site domain in the same Firebase project.
 
-Firestore security rules enforce access for verified workshop accounts. The only Firestore document the browser requests is `handbook/main` from the server. This document contains trusted HTML maintained by project administrators. Keep client writes disabled. ExFlow counts and run requests are paused. The page removes those controls before displaying the checklists. Only restore them after connecting and checking the jobs in this project.
+Firestore security rules enforce access for verified workshop accounts. The browser reads `handbook/main` from the server before showing any tools. Only Foxtrot also reads and saves repair records. This document contains trusted HTML maintained by project administrators. Keep handbook, Outlook configuration and ExFlow writes disabled. ExFlow counts and run requests are paused. The page removes those controls before displaying the checklists. Only restore them after connecting and checking the jobs in this project.
 
 ## Build a release
 
@@ -60,9 +71,10 @@ node test/triage.mjs
 node test/outlook.mjs
 node test/check.mjs ../private/firebase-web.json
 node test/layout.cjs --release
+node test/foxtrot.cjs
 ```
 
-The last command uses simulated sign-in and sample data with external requests blocked. Tests check the app name and domain, sign-in button, checklist layout, single handbook read and absence of writes.
+Browser checks use simulated sign-in and synthetic records with external requests blocked. They verify the app name, domain, access, navigation, report layout, portable files, simulated repair saves, stale edits and session cleanup. Navigation alone causes no writes.
 
 Serve `outlook-msal.js` at `/outlook-msal.js` and `outlook-callback.html` at `/outlook-callback` with no referrer, no caching and no Cross-Origin-Opener-Policy on the callback. The [asset build](scripts/outlook-assets.mjs) bundles Microsoft’s redirect bridge separately from Firebase.
 

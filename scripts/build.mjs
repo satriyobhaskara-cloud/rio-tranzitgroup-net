@@ -25,9 +25,9 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
   const entrance = name === 'entrance';
   let html = read(name+'.html')
     .replace('/* base */', () => read('base.css'))
-    .replace('/* '+name+' */', () => read(name+'.css') + (entrance ? '' : read('launchpad.css') + read('mail.css')))
+    .replace('/* '+name+' */', () => read(name+'.css') + (entrance ? '' : read('launchpad.css') + read('mail.css') + read('foxtrot.css')))
     .replace('/* launchpad */', () =>
-      ['triage.js','mail.js','launchpad.js',...(preview?[]:['outlook.js','msal-loader.js'])].map(read).join('\n'))
+      ['triage.js','mail.js','foxtrot.js','launchpad.js',...(preview?[]:['outlook.js','msal-loader.js','repair-store.js'])].map(read).join('\n'))
     .replace('<!-- favicon -->', () => favicon)
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- clock -->', () => read('clock.html'))

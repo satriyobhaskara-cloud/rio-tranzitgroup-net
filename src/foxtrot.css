@@ -1,0 +1,112 @@
+.theme-foxtrot { --start:#453389; --end:#7660bf }
+@media(min-width:991px) {
+  .tiles { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .launch { grid-column:span 3 }
+  .launch:nth-last-child(-n+3) { grid-column:span 4 }
+}
+@media(min-width:641px) and (max-width:990px) {
+  .launch:last-child { grid-column:1/-1 }
+}
+@media(min-width:1231px) and (max-width:1380px) {
+  #sections a { padding-inline:7px; gap:4px; font-size:13px }
+  .mast { gap:12px }
+}
+@media(min-width:641px) and (max-width:840px) {
+  #sections a { flex-direction:column; padding:5px 2px; font-size:12px; gap:2px }
+  :root { scroll-padding-top:145px }
+}
+@media(max-width:420px) {
+  #sections:not([hidden]) { display:grid; grid-template-columns:repeat(4,1fr); padding:4px; border-radius:16px }
+  #sections a { flex-direction:row; gap:4px; min-height:36px; font-size:11px; border-radius:12px }
+  #sections .symbol { width:15px; height:15px }
+  :root { scroll-padding-top:166px }
+}
+@media(max-width:345px) {
+  #sections a { font-size:10px }
+}
+.fx { --accent:#4e3996; --outline:#d9dfed; color:var(--ink) }
+.fx [hidden] { display:none!important }
+.fx-tools,.fx-savebar,.fx-buttons,.fx-line { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.fx-tools,.fx form,.fx-lane { background:#fff; padding:14px; border:1px solid #dfe4ee; border-radius:20px; box-shadow:0 5px 18px #182a5410 }
+.fx button,.fx input,.fx textarea,.fx select {
+  font:inherit; font-size:15px; line-height:1.4; padding:11px 14px; min-height:44px; border-radius:12px;
+  background:white; color:var(--ink); border:1px solid var(--outline); max-width:100%
+}
+.fx button { font-size:14px; font-weight:650; background:#f6f7fc; border-radius:24px }
+.fx button:hover { border-color:var(--accent); box-shadow:0 3px 10px #4e399617 }
+.fx .fx-primary,.fx .fx-print { background:var(--accent); border-color:var(--accent); color:white }
+.fx button:disabled { opacity:.58 }
+.fx [type=search] { flex:1 1 270px; border-radius:24px }
+.fx-message,.fx-feedback,.fx-privacy { font-size:14px; color:#50607b; margin:12px 6px }
+.fx-feedback { color:#433388; font-weight:650 }
+.fx-board,.fx-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:start }
+.fx-lane { padding:0; overflow:hidden; min-height:185px }
+.fx-lane h3,.fx .fx-step {
+  display:flex; align-items:center; gap:9px; margin:0; font-size:15px; padding:14px;
+  min-height:70px; line-height:1.25; letter-spacing:-.015em
+}
+.fx-lane h3,.fx .fx-step[aria-current] { color:white; background:linear-gradient(127deg,var(--start),var(--end)) }
+.fx-lane h3 span,.fx-step span { font-size:12px; padding:7px; color:#4b378f; background:#f0edff; border-radius:9px }
+.fx-lane h3 small { background:#ffffff26; border-radius:20px; padding:4px 9px; margin-left:auto }
+.fx-empty { color:#50607b; margin:14px; padding:16px; border:1px dashed #d3d8e8; border-radius:12px; font-size:14px; background:#f9faff }
+.fx .fx-item { display:grid; gap:3px; text-align:left; width:calc(100% - 24px); margin:12px; border-radius:14px; background:#fafaff; border-left:4px solid #7965c0; font-weight:400 }
+.fx-item b { font-size:17px }
+.fx-item span,.fx-item small { color:#53607e; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+.fx-item span:empty { display:none }
+.fx-more { margin-top:14px }
+.fx-steps { align-items:stretch; margin-bottom:14px }
+.fx .fx-step { border-radius:16px; background:white; text-align:left }
+.fx form { padding:clamp(18px,2vw,32px) }
+.fx fieldset { border:0; padding:0; margin:0 }
+.fx-line { justify-content:space-between }
+.fx h2 { margin:0; font-size:clamp(23px,2.1vw,32px); letter-spacing:-.035em; line-height:1.2 }
+.fx h2:focus { outline:none }
+.fx-hint { margin:6px 0 20px; color:#56647b; font-size:15px }
+.fx-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.fx-wide { grid-column:1/-1 }
+.fx label { display:grid; gap:5px; color:#36435d; font-size:14px; font-weight:650 }
+.fx label :is(input,select,textarea) { width:100%; font-weight:400; font-size:16px; background:#fafbfe }
+.fx textarea { resize:vertical }
+.fx-buttons { margin-top:18px; justify-content:flex-end }
+.fx .fx-next { background:#ebe7ff; color:#40327d; border-color:#cec4fa }
+.fx-savebar { padding-top:18px; margin-top:20px; border-top:1px solid #e5e8f1; align-items:end }
+.fx-savebar label { margin-right:auto }
+.fx-report { background:#f9faff; border:1px solid #dde2ee; border-radius:18px; padding:clamp(18px,3vw,36px); margin-top:22px }
+.fx-brand { font-size:12px; color:#58419e; letter-spacing:.11em; text-transform:uppercase; font-weight:750; margin:0 0 8px }
+.fx-vehicle { color:#526079; margin:6px 0 12px }
+.fx-report h3 { margin:16px 0 4px; color:var(--accent); font-size:17px; border-bottom:1px solid #dce0ed; padding-bottom:5px }
+.fx-report dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; gap:10px 16px }
+.fx-report dl div:last-child { grid-column:1/-1 }
+.fx-report dt { color:#515f74; font-size:12px; font-weight:650 }
+.fx-report dd { margin:0; white-space:pre-wrap; font-size:15px }
+@media(max-width:1000px) {
+  .fx-board,.fx-steps,.fx-group { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fx .fx-step,.fx-lane h3 { min-height:54px; padding:11px }
+}
+@media(max-width:640px) {
+  .fx-board,.fx-group,.fx-report dl { grid-template-columns:1fr }
+  .fx-tools { gap:8px; padding:10px }
+  .fx-tools > * { flex:auto }
+  .fx-tools [type=search] { order:3; flex-basis:100% }
+  .fx-lane { min-height:0 }
+  .fx-empty { margin:10px; padding:11px }
+  .fx-steps { gap:7px }
+  .fx .fx-step { font-size:13px; gap:6px; padding:8px }
+  .fx .fx-step span { padding:6px; font-size:11px }
+  .fx-savebar label { width:100% }
+  .fx-savebar button { flex:auto }
+  .fx button { padding:9px 12px }
+  .fx-line .fx-close { padding:4px 10px; font-size:12px }
+}
+@media print {
+  @page { margin:16mm; size:A4 }
+  body[data-section=foxtrot] { background:white; color:black }
+  body[data-section=foxtrot] .top,#foxtrot .portal,#foxtrot .fx > :not(.fx-editor),.fx-editor > :not(form),.fx fieldset > :not(.fx-report) { display:none!important }
+  body[data-section=foxtrot] #app { width:100%; padding:0 }
+  .fx form,.fx-report { margin:0; padding:0; box-shadow:none; background:none; border:none }
+  .fx-report dl { display:block }
+  .fx-report dl > div { display:flex; gap:10px; margin:3px 0; break-inside:avoid }
+  .fx-report dt { flex:0 0 35%; font-size:10pt }
+  .fx-report dd { font-size:10pt; flex:1 }
+  .fx-report h3 { break-after:avoid; margin:12px 0 5px }
+}

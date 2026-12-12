@@ -44,7 +44,7 @@ function handbookPage(app) {
     else (exflow.querySelector('.xf') || exflow).prepend(notice);
     content.querySelectorAll('[data-live],[data-run],[data-runstate]').forEach(el=>el.remove());
     root.replaceChildren(content);
-    show = prepareHandbook(root,settings);
+    show = prepareHandbook(root,settings,repairStore(app.firestore()));
   }
   window.addEventListener('pagehide',()=>{ ++generation; status('Session closed.'); });
   window.addEventListener('pageshow',event=>{ if(event.persisted) location.reload(); });
@@ -64,13 +64,13 @@ function handbookPage(app) {
       out.disabled = false;
     }
   }
-  out.onclick = () => exit();
+  out.onclick = () => { if (!show || show.canLeave()) exit(); };
   auth.onAuthStateChanged(async user => {
     if (leaving) return;
     const current = ++generation;
     status('Loading the handbook…');
     if (!user) {
-      const section = ['#exflow','#receipt','#stock','#rules','#alpha','#bravo'].includes(location.hash) ? location.hash : '';
+      const section = ['#exflow','#receipt','#stock','#rules','#alpha','#bravo','#foxtrot'].includes(location.hash) ? location.hash : '';
       return location.replace('/' + section);
     }
     if (!user.emailVerified) return exit(true);

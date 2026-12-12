@@ -28,7 +28,7 @@ function signInPage(app) {
         provider.setCustomParameters({prompt:'select_account'});
         await auth.signInWithPopup(provider);
       }
-      const section = ['#exflow','#receipt','#stock','#rules','#alpha','#bravo'].includes(location.hash) ? location.hash : '';
+      const section = ['#exflow','#receipt','#stock','#rules','#alpha','#bravo','#foxtrot'].includes(location.hash) ? location.hash : '';
       location.assign('/handbook' + section);
     } catch (error) {
       busy = false;

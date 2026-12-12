@@ -48,7 +48,12 @@ for (const file of ['index.html','handbook.html']) {
   else {
     assert.match(result,/doc\('main'\)\.get\(\{source:'server'\}\)/);
     assert.match(result,/run requests are paused/);
-    assert.doesNotMatch(result,/\.(set|update|delete|add)\(/);
+    const store = read(root,'src','repair-store.js');
+    assert.ok(result.includes(store));
+    assert.doesNotMatch(result.replace(store,''),/\.(set|update|delete|add)\(/);
+    assert.match(store,/collection\('foxtrotRepairs'\)/);
+    assert.doesNotMatch(store,/\.(delete|update|add)\(/);
+    assert.match(result,/nav:'Foxtrot'/);
   }
   assert.doesNotMatch(result,/Sample checklist|Exit preview|Preview handbook/);
   assert.ok(result.includes(file==='index.html'?'id="go"':'id="out"'));

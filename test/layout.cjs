@@ -62,6 +62,13 @@ function mockFirebase() {
   };
   const db = {
     collection(collection) {
+      if (collection === 'foxtrotRepairs') return {
+        orderBy() { return this; },limit() { return this; },
+        async get(options) {
+          calls.reads.push(collection+'/'+options.source);
+          return {docs:[]};
+        }
+      };
       return {doc(id) {
         const path = collection+'/'+id;
         const write = async ()=>{ calls.writes.push(path); throw Error('Unexpected write'); };
@@ -107,6 +114,7 @@ async function checkClock(page,expected) {
   const [header,clock] = await Promise.all([mast.boundingBox(),local.boundingBox()]);
   const right = box => box.x+box.width;
   assert.ok(Math.abs(right(header)-right(clock))<2,'Clock must align to the right of the header');
+  assert.ok(await page.locator('#sections a').evaluateAll(links=>links.every(el=>el.scrollWidth<=el.clientWidth+1)),'Clipped navigation label');
   const signOut = page.locator('#out');
   if (await signOut.count()) {
     const out = await signOut.boundingBox();
@@ -145,7 +153,7 @@ async function checkInbox(panel,fits,release) {
 }
 
 async function checkHandbook(page,width,fits,release) {
-  const labels = {alpha:'Alpha',bravo:'Bravo',exflow:'Echo',receipt:'Romeo',stock:'Sierra',rules:'Whiskey'};
+  const labels = {alpha:'Alpha',bravo:'Bravo',exflow:'Echo',foxtrot:'Foxtrot',receipt:'Romeo',stock:'Sierra',rules:'Whiskey'};
   const routes = Object.keys(labels);
   async function active(id) {
     await page.locator('#'+id+'.view.on').waitFor();
@@ -154,8 +162,8 @@ async function checkHandbook(page,width,fits,release) {
     await fits();
   }
   await active('home');
-  assert.equal(await page.locator('#home .tiles a').count(),6);
-  assert.equal(await page.locator('#sections a').count(),7);
+  assert.equal(await page.locator('#home .tiles a').count(),7);
+  assert.equal(await page.locator('#sections a').count(),8);
   assert.equal(await page.locator('.metrics > *').count(),3);
   for (const id of routes) {
     const link = page.locator('#sections a[href="#'+id+'"]');
@@ -192,7 +200,7 @@ async function checkHandbook(page,width,fits,release) {
 async function check() {
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined});
   try {
-    for (const [width,height] of [[320,568],[390,844],[768,1024],[820,780],[1440,900]]) {
+    for (const [width,height] of [[320,568],[390,844],[641,900],[768,1024],[820,780],[1440,900]]) {
       const page = await browser.newPage({viewport:{width,height},reducedMotion:'reduce',timezoneId:'UTC'});
       // A UTC browser and fixed summer/winter instants catch device-time and fixed-offset clocks.
       const [instant,expected] = width === 390 || width === 820
@@ -241,7 +249,7 @@ async function check() {
         await fits();
         await page.locator('#go').click();
         await checkHandbook(page,width,fits,true);
-        await checkCalls(page,['handbook/main']);
+        await checkCalls(page,['handbook/main','foxtrotRepairs/server']);
         const out = page.getByRole('button',{name:'Sign out'});
         assert.ok(await out.isVisible() && await out.isEnabled());
         await out.click();
