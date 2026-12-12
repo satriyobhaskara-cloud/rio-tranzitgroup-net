@@ -3,17 +3,15 @@ function handbookPage(app) {
   const root = document.getElementById('app');
   const out = document.getElementById('out');
   let generation = 0;
+  let show;
+  window.addEventListener('hashchange',()=>show?.());
   function status(text) {
     const p = document.createElement('p');
     p.setAttribute('role','status');
     p.textContent = text;
+    show = undefined;
+    document.getElementById('sections').hidden = true;
     root.replaceChildren(p);
-  }
-  function show() {
-    const hash = location.hash.slice(1);
-    const id = ['exflow','receipt','stock'].includes(hash) ? hash : 'home';
-    root.querySelectorAll('.view').forEach(view => view.classList.toggle('on',view.id===id));
-    window.scrollTo(0,0);
   }
   function render(html) {
     // Only project administrators can write this handbook. Prepare it off-screen
@@ -31,7 +29,7 @@ function handbookPage(app) {
     else (exflow.querySelector('.xf') || exflow).prepend(notice);
     content.querySelectorAll('[data-live],[data-run],[data-runstate]').forEach(el=>el.remove());
     root.replaceChildren(content);
-    show();
+    show = prepareHandbook(root);
   }
   let leaving = false;
   async function exit(denied = false) {
@@ -50,7 +48,6 @@ function handbookPage(app) {
     }
   }
   out.onclick = () => exit();
-  window.addEventListener('hashchange',show);
   auth.onAuthStateChanged(async user => {
     if (leaving) return;
     const current = ++generation;

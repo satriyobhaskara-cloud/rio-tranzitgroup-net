@@ -25,7 +25,8 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
   const entrance = name === 'entrance';
   let html = read(name+'.html')
     .replace('/* base */', () => read('base.css'))
-    .replace('/* '+name+' */', () => read(name+'.css'))
+    .replace('/* '+name+' */', () => read(name+'.css') + (entrance ? '' : read('launchpad.css')))
+    .replace('/* launchpad */', () => read('launchpad.js'))
     .replace('<!-- favicon -->', () => favicon)
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- workshop -->', () => read('workshop.svg'));
@@ -39,14 +40,8 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
         .replace('Sign out', 'Exit preview');
       runtime = `<script>
         document.getElementById('out').onclick = () => location.href='./index.html';
-        function show() {
-          const route = location.hash.slice(1);
-          const id = ['exflow','receipt','stock'].includes(route) ? route : 'home';
-          document.querySelectorAll('.view').forEach(el => el.classList.toggle('on',el.id === id));
-          window.scrollTo(0,0);
-        }
+        const show = prepareHandbook(document.getElementById('app'));
         addEventListener('hashchange',show);
-        show();
       </script>`;
     }
   } else {

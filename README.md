@@ -11,13 +11,14 @@ node scripts/build.mjs preview
 node test/check.mjs
 ```
 
-Open `preview/index.html` in a browser. Select **Preview handbook** to try the three tasks. Use **Exit preview** to return. The preview builds with Node alone.
+Open `preview/index.html` in a browser. Select **Preview handbook** to try the three tasks and workshop rules. Use **Exit preview** to return. The preview builds with Node alone.
 
 ## Edit the site
 
 - [Entrance](src/entrance.html) and [entrance styles](src/entrance.css) control the sign-in page.
-- [Workshop illustration](src/workshop.svg), [brand mark](src/mark.svg), [star artwork](src/star.png), [favicon](src/star.svg) and [shared styles](src/base.css) define the visual identity.
+- [Workshop illustration](src/workshop.svg), [brand mark](src/mark.svg), [favicon](src/star.svg) and [shared styles](src/base.css) define the visual identity.
 - [Handbook shell](src/handbook.html) and [handbook styles](src/handbook.css) frame the authenticated content.
+- [Launchpad navigation](src/launchpad.js) and [launchpad styles](src/launchpad.css) are shared by the preview and signed-in pages. Summary numbers count guide steps and checks, never live records.
 - [Sample content](src/preview.html) appears only in the offline preview.
 
 For optional browser checks, install Playwright and Chromium in a development environment. Run `node test/layout.cjs` to test navigation and widths from 320 to 1440 pixels. Set `CHROME_BIN` to use an installed Chrome executable.
