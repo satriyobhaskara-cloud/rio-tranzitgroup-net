@@ -116,8 +116,37 @@ async function checkClock(page,expected) {
   }
 }
 
+async function checkInbox(panel,fits,release) {
+  if (release) {
+    // The offline release fixture has no Microsoft application configuration.
+    assert.match(await panel.innerText(),/setup needed/i);
+    return;
+  }
+  const show = panel.getByRole('button',{name:'Show sample'});
+  const board = panel.locator('.mail-board');
+  await show.click();
+  await board.waitFor();
+  assert.equal(await board.locator('.mail-column:visible').count(),4);
+  const sample = await board.innerText();
+  assert.ok(sample.trim(),'The sample board must contain visible text');
+  await fits();
+  const search = panel.locator('input[type="search"]:visible');
+  await search.fill('zz-no-such-workshop-message-9248');
+  const empty = panel.getByText(/\b(?:no (?:matching|matches|results|messages|mail|emails)|nothing (?:matches|found)|0 (?:results|matches|messages))\b/i);
+  await empty.filter({visible:true}).first().waitFor();
+  if (await board.isVisible()) assert.notEqual(await board.innerText(),sample,'Search did not filter sample mail');
+  await fits();
+  await search.fill('');
+  await board.waitFor();
+  assert.equal(await board.innerText(),sample);
+  await panel.getByRole('button',{name:'Hide sample'}).click();
+  await board.waitFor({state:'hidden'});
+  await show.waitFor();
+}
+
 async function checkHandbook(page,width,fits,release) {
-  const routes = ['exflow','receipt','stock','rules'];
+  const labels = {alpha:'Alpha',bravo:'Bravo',exflow:'Echo',receipt:'Romeo',stock:'Sierra',rules:'Whiskey'};
+  const routes = Object.keys(labels);
   async function active(id) {
     await page.locator('#'+id+'.view.on').waitFor();
     assert.equal(await page.locator('.view.on').count(),1);
@@ -125,11 +154,17 @@ async function checkHandbook(page,width,fits,release) {
     await fits();
   }
   await active('home');
-  assert.equal(await page.locator('#home .tiles a').count(),4);
+  assert.equal(await page.locator('#home .tiles a').count(),6);
+  assert.equal(await page.locator('#sections a').count(),7);
   assert.equal(await page.locator('.metrics > *').count(),3);
   for (const id of routes) {
+    const link = page.locator('#sections a[href="#'+id+'"]');
+    assert.equal((await link.textContent()).trim(),labels[id]);
     await page.locator('#home .tiles a[href="#'+id+'"]').click();
     await active(id);
+    if (id === 'alpha' || id === 'bravo') {
+      await checkInbox(page.locator('#'+id+'.view.on'),fits,release);
+    }
     if (release && id === 'exflow') {
       assert.match(await page.locator('#exflow').innerText(),/paused/i);
       assert.equal(await page.locator('#exflow li').innerText(),'Check the invoice');
@@ -166,6 +201,7 @@ async function check() {
       await page.clock.setFixedTime(new Date(instant));
       page.setDefaultTimeout(4000);
       const errors = [];
+      const unexpectedRequests = [];
       page.on('pageerror', e => errors.push(e.message));
       // Fulfill the two absolute app paths locally, including the sign-out redirect.
       await page.route('**/*',route=>{
@@ -174,6 +210,10 @@ async function check() {
         if (url.origin+'/' === localSite && ['/', '/handbook'].includes(url.pathname)) {
           const file = url.pathname === '/' ? 'index.html' : 'handbook.html';
           return route.fulfill({path:resolve(__dirname,'..','dist',file),contentType:'text/html'});
+        }
+        // The Firebase SDK is mocked above. MSAL and Graph must never start automatically.
+        if (url.origin !== 'https://www.gstatic.com' || !url.pathname.startsWith('/firebasejs/')) {
+          unexpectedRequests.push(url.origin);
         }
         return route.abort();
       });
@@ -211,6 +251,7 @@ async function check() {
         await fits();
       }
       assert.deepEqual(errors,[]);
+      assert.deepEqual(unexpectedRequests,[],'Unexpected network request without Outlook setup');
       console.log(width+'px passed');
       await page.close();
     }

@@ -1,9 +1,11 @@
 // The preview and authenticated handbook use the same navigation and cards.
 // Counts describe the loaded checklists, never a live queue or invoice total.
-function prepareHandbook(root) {
+function prepareHandbook(root, settings) {
   const home = root.querySelector('#home');
   const rules = home.querySelector('.rules');
   const icons = {
+    alpha:'<path d="M3 5h18v14H3zM3 6l9 7 9-7M3 18l6-7M21 18l-6-7"/>',
+    bravo:'<path d="M3 13h5l2 3h4l2-3h5M3 13l3-9h12l3 9v7H3zM9 8h6"/>',
     home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     exflow: '<path d="M6 3h12a1 1 0 0 1 1 1v17l-3.5-2-3.5 2-3.5-2L5 21V4a1 1 0 0 1 1-1ZM9 8h6M9 12h6"/>',
     receipt: '<path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10M7.5 4.5l9 5v4"/>',
@@ -13,44 +15,66 @@ function prepareHandbook(root) {
   };
   const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" class="symbol">'+icons[name]+'</svg>';
   const cards = [
-    {id:'exflow',nav:'ExFlow',title:'ExFlow invoices',tag:'Invoice',description:'Match the invoice, purchase order and receipt before approval.',count:root.querySelectorAll('#exflow .pc .ck').length || root.querySelectorAll('#exflow ol > li').length,unit:'checks',metric:'Invoice checks'},
-    {id:'receipt',nav:'Receipts',title:'PO receipting',tag:'Receipt',description:'Check the parts delivered against an open purchase order.',count:root.querySelectorAll('#receipt ol.st > li').length,unit:'steps',metric:'Receipt steps'},
-    {id:'stock',nav:'Stock',title:'Stock orders',tag:'Stock',description:'Prepare a purchase order from a supplier request.',count:root.querySelectorAll('#stock ol.st > li').length,unit:'steps',metric:'Stock steps'}
-  ].filter(item=>root.querySelector('#'+item.id));
-  if (rules) {
-    const view = document.createElement('section');
-    view.id='rules';
-    view.className='view';
-    view.innerHTML='<a href="#home" class="back">← Back to launchpad</a><h2>Workshop rules</h2>';
-    view.append(rules);
-    root.append(view);
-    cards.push({id:'rules',nav:'Rules',title:'Workshop rules',tag:'Guide',description:'Review permissions, email checks and account security.',count:rules.children.length,unit:'rules'});
-  }
+    {id:'alpha',nav:'Alpha',title:'AKL Workshop inbox',mail:true,description:'Sort supplier requests, quotes and work orders by priority.'},
+    {id:'bravo',nav:'Bravo',title:'Rio’s inbox',mail:true,description:'Check direct requests, delivery updates and follow-ups.'},
+    {id:'exflow',nav:'Echo',title:'ExFlow invoices',description:'Match invoices to purchase orders and receipts.',count:root.querySelectorAll('#exflow .pc .ck').length || root.querySelectorAll('#exflow ol > li').length,unit:'checks',metric:'Invoice checks'},
+    {id:'receipt',nav:'Romeo',title:'PO receipting',description:'Check deliveries and quantities against an open PO.',count:root.querySelectorAll('#receipt ol.st > li').length,unit:'steps',metric:'Receipt steps'},
+    {id:'stock',nav:'Sierra',title:'Stock orders',description:'Prepare a stock purchase order from a supplier request.',count:root.querySelectorAll('#stock ol.st > li').length,unit:'steps',metric:'Stock steps'},
+    {id:'rules',nav:'Whiskey',title:'Workshop rules',description:'Review approvals, email checks and account security.',count:rules?.children.length,unit:'rules'}
+  ].filter(item=>item.mail || (item.id==='rules' ? rules : root.querySelector('#'+item.id)));
   const nav = document.getElementById('sections');
   const links = [{id:'home',nav:'Home'},...cards];
-  nav.innerHTML = links.map(item=>'<a href="#'+item.id+'">'+icon(item.id)+item.nav+'</a>').join('');
+  nav.innerHTML = links.map(item=>'<a href="#'+item.id+'" title="'+(item.title || 'Launchpad')+'">'+icon(item.id)+item.nav+'</a>').join('');
   nav.hidden = false;
   const metrics = cards.filter(c=>c.metric && c.count).map(c=>
     '<div><strong>'+c.count+'</strong><span>'+c.metric+'</span></div>').join('');
   const shortcuts = cards.map(c=>
-    '<a class="launch '+(c.id==='rules'?'rules-card':c.id)+'" href="#'+c.id+'">'+
-    '<div class="cap"><span class="symbol-box">'+icon(c.id)+'</span><span class="badge">'+c.tag+'</span></div>'+
-    '<h2>'+c.title+'</h2><p>'+c.description+'</p>'+
-    '<div class="edge"><span>Open guide '+icon('arrow')+'</span>'+
-    (c.count?'<b>'+c.count+' '+c.unit+'</b>':'')+'</div></a>').join('');
-  home.innerHTML='<div class="overview"><div><div class="eyebrow">AKL Workshop · Handbook</div>'+
-    '<h1>Auckland Workshop Launchpad</h1><p>Choose a guide for the job you’re working on.</p></div>'+
+    '<a class="launch theme-'+c.id+'" href="#'+c.id+'">'+
+    '<div class="cap"><span class="symbol-box">'+icon(c.id)+'</span><span class="badge">'+(c.mail?'Outlook':'Handbook')+'</span></div>'+
+    '<h2>'+c.nav+' <span>'+c.title+'</span></h2><p>'+c.description+'</p>'+
+    '<div class="edge"><span>Open '+(c.mail?'dashboard':'guide')+' '+icon('arrow')+'</span>'+
+    (c.count?'<b>'+c.count+' '+c.unit+'</b>':c.mail?'<b data-state="'+c.id+'">Manual review</b>':'')+'</div></a>').join('');
+  const inboxes = [];
+  for (const c of cards) {
+    let view = root.querySelector('#'+c.id);
+    if (!view) {
+      view = document.createElement('section');
+      view.id = c.id;
+      view.className = 'view';
+      root.append(view);
+    }
+    if (c.id==='rules') view.append(rules);
+    view.querySelector('.back')?.remove();
+    view.classList.toggle('theme-'+c.id,true);
+    const intro = document.createElement('div');
+    intro.className = 'portal';
+    intro.innerHTML = '<a href="#home" class="back">← Launchpad</a><div class="portal-head">'+
+      '<div><div class="portal-name"><span>'+icon(c.id)+c.nav+'</span>'+(c.mail?'Outlook':'Workshop handbook')+'</div>'+
+      '<h1>'+c.title+'</h1><p>'+c.description+'</p></div>'+
+      (c.mail?'<div class="mail-stats"></div>':c.count?'<div class="guide-stat"><strong>'+c.count+'</strong>'+c.unit+'</div>':'')+'</div>';
+    view.prepend(intro);
+    if (c.mail) inboxes.push(mailDashboard(view,c.id,settings));
+  }
+  home.innerHTML='<div class="overview"><div><div class="eyebrow">AKL Workshop · Home</div>'+
+    '<h1>Auckland Workshop Launchpad</h1><p>Choose an inbox or open a workshop guide.</p></div>'+
     '<div class="metrics" aria-label="Checklist sizes">'+metrics+'</div></div>'+
     '<section class="tiles" aria-label="Workshop shortcuts">'+shortcuts+'</section>';
   const show = () => {
-    const hash = location.hash.slice(1);
-    const id = links.some(item=>item.id===hash) ? hash : 'home';
-    root.querySelectorAll('.view').forEach(view=>view.classList.toggle('on',view.id===id));
+    const current = links.find(item=>item.id===location.hash.slice(1)) || links[0];
+    root.querySelectorAll('.view').forEach(view=>view.classList.toggle('on',view.id===current.id));
     nav.querySelectorAll('a').forEach(link=>{
-      if(link.hash==='#'+id) link.setAttribute('aria-current','page');
+      if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
+    document.title = current.nav+' · AKL Workshop';
+    document.body.dataset.section=current.id;
+    inboxes.forEach(inbox=>inbox.select(current.id));
     window.scrollTo(0,0);
+  };
+  show.dispose = () => {
+    inboxes.forEach(inbox=>inbox.dispose());
+    document.title='Handbook · AKL Workshop';
+    delete document.body.dataset.section;
   };
   show();
   return show;

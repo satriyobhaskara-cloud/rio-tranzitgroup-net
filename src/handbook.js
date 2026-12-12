@@ -9,16 +9,31 @@ function handbookPage(app) {
     const p = document.createElement('p');
     p.setAttribute('role','status');
     p.textContent = text;
+    show?.dispose();
     show = undefined;
     document.getElementById('sections').hidden = true;
     root.replaceChildren(p);
   }
-  function render(html) {
+  function render(html,settings) {
     // Only project administrators can write this handbook. Prepare it off-screen
     // so the original action and counters never appear, even during first paint.
     const template = document.createElement('template');
     template.innerHTML = html;
     const content = template.content;
+    // Allow the guide's static markup and radio tabs. Reject executable tags,
+    // external loads and collisions with the shell before attaching anything.
+    const tags = new Set('div h1 p section a span svg path h2 rect circle h3 b style i button input label em h4 kbd ol li ul br pre aside strong'.split(' '));
+    const attrs = new Set('class id href width height viewbox fill stroke stroke-width stroke-linecap d stroke-linejoin x y rx cx cy r style data-live data-run data-runstate type role name for checked'.split(' '));
+    for (const node of content.querySelectorAll('*')) {
+      if (!tags.has(node.localName)) throw Error('Unsupported guide element');
+      for (const attr of node.attributes) {
+        if (!attrs.has(attr.name.toLowerCase())) throw Error('Unsupported guide attribute');
+        if (attr.name==='href' && !/^#(home|exflow|receipt|stock)$/.test(attr.value)) throw Error('Unexpected guide link');
+        if (attr.name==='id' && !/^(home|exflow|receipt|stock|t-[chs])$/.test(attr.value)) throw Error('Unexpected guide id');
+      }
+      const styles=node.localName==='style'?node.textContent:node.getAttribute('style') || '';
+      if (/url\s*\(|@import|image-set|\\/i.test(styles)) throw Error('Unexpected external style');
+    }
     if (!content.querySelector('#home') || !content.querySelector('#exflow')) throw Error('Missing sections');
     const exflow = content.querySelector('#exflow');
     const notice = document.createElement('section');
@@ -29,8 +44,10 @@ function handbookPage(app) {
     else (exflow.querySelector('.xf') || exflow).prepend(notice);
     content.querySelectorAll('[data-live],[data-run],[data-runstate]').forEach(el=>el.remove());
     root.replaceChildren(content);
-    show = prepareHandbook(root);
+    show = prepareHandbook(root,settings);
   }
+  window.addEventListener('pagehide',()=>{ ++generation; status('Session closed.'); });
+  window.addEventListener('pageshow',event=>{ if(event.persisted) location.reload(); });
   let leaving = false;
   async function exit(denied = false) {
     if (leaving) return;
@@ -53,7 +70,7 @@ function handbookPage(app) {
     const current = ++generation;
     status('Loading the handbook…');
     if (!user) {
-      const section = ['#exflow','#receipt','#stock'].includes(location.hash) ? location.hash : '';
+      const section = ['#exflow','#receipt','#stock','#rules','#alpha','#bravo'].includes(location.hash) ? location.hash : '';
       return location.replace('/' + section);
     }
     if (!user.emailVerified) return exit(true);
@@ -63,7 +80,7 @@ function handbookPage(app) {
       const doc = await app.firestore().collection('handbook').doc('main').get({source:'server'});
       if (current !== generation) return;
       if (!doc.exists || typeof doc.data().html !== 'string') throw Error('Missing handbook');
-      render(doc.data().html);
+      render(doc.data().html,doc.data().outlook);
     } catch (error) {
       if (current !== generation) return;
       if (error.code === 'permission-denied') return exit(true);

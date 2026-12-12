@@ -63,4 +63,13 @@ for (const file of ['index.html','handbook.html']) {
   assert.equal(handleWorkshop(new Request(url,{method:'POST'})),null);
   assert.equal(handleWorkshop(new Request('https://example.org/other')),null);
 }
+if (input) {
+  const {handleWorkshop} = await import('../dist/workshop.mjs');
+  for (const [path,file] of [['/outlook-callback','outlook-callback.html'],['/outlook-msal.js','outlook-msal.js']]) {
+    const response = handleWorkshop(new Request('https://example.org'+path));
+    assert.ok(await response.text()===read(root,'dist',file));
+    assert.equal(response.headers.get('referrer-policy'),'no-referrer');
+    assert.equal(response.headers.has('cross-origin-opener-policy'),false);
+  }
+}
 console.log(input ? 'Preview, production scripts and Worker routes passed.' : 'Offline preview passed.');

@@ -25,8 +25,9 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
   const entrance = name === 'entrance';
   let html = read(name+'.html')
     .replace('/* base */', () => read('base.css'))
-    .replace('/* '+name+' */', () => read(name+'.css') + (entrance ? '' : read('launchpad.css')))
-    .replace('/* launchpad */', () => read('launchpad.js'))
+    .replace('/* '+name+' */', () => read(name+'.css') + (entrance ? '' : read('launchpad.css') + read('mail.css')))
+    .replace('/* launchpad */', () =>
+      ['triage.js','mail.js','launchpad.js',...(preview?[]:['outlook.js','msal-loader.js'])].map(read).join('\n'))
     .replace('<!-- favicon -->', () => favicon)
     .replace('<!-- mark -->', () => read('mark.svg'))
     .replace('<!-- clock -->', () => read('clock.html'))
@@ -41,7 +42,7 @@ for (const [name, file] of [['entrance','index.html'],['handbook','handbook.html
         .replace('Sign out', 'Exit preview');
       runtime = `<script>
         document.getElementById('out').onclick = () => location.href='./index.html';
-        const show = prepareHandbook(document.getElementById('app'));
+        const show = prepareHandbook(document.getElementById('app'),{preview:true});
         addEventListener('hashchange',show);
       </script>`;
     }
@@ -63,6 +64,9 @@ mkdirSync(dir,{ recursive:true });
 for (const [file,html] of Object.entries(output)) writeFileSync(join(dir,file),html);
 console.log('Built '+mode+' pages in '+dir);
 if (!preview) {
+  for (const file of ['outlook-callback.html','outlook-msal.js']) {
+    output[file] = readFileSync(join(dir,file),'utf8');
+  }
   const module = readFileSync(join(root,'scripts/worker.mjs'),'utf8')
     .replace('/* pages */ null', () => JSON.stringify(output));
   writeFileSync(join(dir,'workshop.mjs'),module);

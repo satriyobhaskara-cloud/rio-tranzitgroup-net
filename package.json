@@ -1,0 +1,11 @@
+{
+  "name": "rio-tranzitgroup-net",
+  "private": true,
+  "scripts": {
+    "build:outlook": "node scripts/outlook-assets.mjs"
+  },
+  "devDependencies": {
+    "@azure/msal-browser": "5.31.2",
+    "esbuild": "0.28.2"
+  }
+}

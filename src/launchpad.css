@@ -10,7 +10,7 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
 #out:hover { background:#ffffff22 }
 .symbol { width:20px; height:20px; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.85; fill:none; flex:none }
 #sections:not([hidden]) { display:flex; align-items:center; gap:3px; padding:4px; background:#ffffff12; box-shadow:inset 0 0 0 1px #ffffff17; border-radius:20px }
-#sections a { display:flex; align-items:center; justify-content:center; gap:8px; min-height:39px; padding:6px clamp(10px,1.2vw,18px); font-size:14px; font-weight:600; color:#d7e0f1; text-decoration:none; border-radius:16px; transition:background .16s }
+#sections a { display:flex; align-items:center; justify-content:center; gap:6px; min-height:39px; padding:6px clamp(8px,.84vw,14px); font-size:14px; font-weight:600; color:#d7e0f1; text-decoration:none; border-radius:16px; transition:background .16s }
 #sections a:hover { background:#ffffff14 }
 #sections a[aria-current] { color:#192b4c; background:#fff; box-shadow:0 2px 5px #09183730 }
 #sections .symbol { width:17px; height:17px }
@@ -28,20 +28,23 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
 .metrics > div { background:#ffffff15; box-shadow:inset 0 0 0 1px #ffffff15; border-radius:19px; display:grid; text-align:center; justify-items:center; align-content:center; gap:7px; padding:18px 5px }
 .metrics strong { font-size:28px; letter-spacing:-.03em; line-height:1; font-weight:800 }
 .metrics span { color:#dbe4f7; font-weight:650; font-size:clamp(10px,.78vw,12px); text-transform:uppercase; letter-spacing:.055em; line-height:1.3 }
-.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.25vw,22px); margin-top:20px }
-.launch { --shade:#ffffff18; --label:#f4fbff; --rule:#ffffff29; display:flex; flex-direction:column; isolation:isolate; position:relative; overflow:hidden; border-radius:23px; padding:clamp(20px,1.6vw,27px); color:#fff; text-decoration:none; background:radial-gradient(ellipse 56% 75% at 95% 5%,#ffffff38,transparent 71%),linear-gradient(130deg,var(--start),var(--end)); box-shadow:0 9px 22px #0f243116,inset 0 1px 1px #ffffff36; transition:transform .18s, box-shadow .18s }
+.tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.25vw,22px); margin-top:20px }
+.launch { display:flex; flex-direction:column; isolation:isolate; position:relative; overflow:hidden; border-radius:23px; padding:clamp(20px,1.6vw,27px); color:var(--foreground,white); text-decoration:none; background:radial-gradient(ellipse 56% 75% at 95% 5%,#ffffff38,transparent 71%),linear-gradient(130deg,var(--start),var(--end)); box-shadow:0 9px 22px #0f243116,inset 0 1px 1px #ffffff36; transition:transform .18s, box-shadow .18s }
 .launch::before { content:""; position:absolute; width:70%; aspect-ratio:1; bottom:-48%; left:-24%; background:#fff1; z-index:-1; border-radius:50% }
-.launch.exflow { --start:#135269; --end:#278681 }
-.launch.receipt { --start:#152d59; --end:#366798 }
-.launch.stock { --start:#ffc058; --end:#f18833; --label:#352209; --rule:#522f1533; --shade:#ffffff47; color:#291f16 }
-.launch.rules-card { background:radial-gradient(ellipse 58% 75% at 95% 0,#ffffff36,transparent 73%),linear-gradient(130deg,#458544,#29817b 50%,#20578c) }
+.theme-alpha { --start:#155369; --end:#218077 }
+.theme-bravo { --start:#172d58; --end:#346c9d }
+.theme-exflow { --start:#ffbf54; --end:#f58c35; --foreground:#321f0a }
+.theme-receipt { --start:#367647; --end:#195886 }
+.theme-stock { --start:#87c7ff; --end:#d3ebff; --foreground:#132e4e }
+.theme-rules { --start:#fcfffa; --end:#9ddcaa; --foreground:#183f35 }
 .cap,.edge { display:flex; justify-content:space-between; gap:9px }
 .cap { align-items:flex-start }
 .symbol-box { display:grid; place-items:center; background:#fffffff5; color:#1c3559; border-radius:21px; width:62px; height:62px; box-shadow:0 4px 13px #0f274127 }
 .symbol-box svg { width:30px; height:30px }
-.badge { display:inline-flex; background:var(--shade); border:1px solid var(--rule); padding:4px 10px; font-weight:750; text-transform:uppercase; font-size:10px; letter-spacing:.12em; border-radius:50px }
-.launch h2 { font-size:clamp(23px,1.82vw,30px); line-height:1.12; letter-spacing:-.04em; margin:24px 0 8px; font-weight:800 }
-.launch p { color:var(--label); font-size:15px; line-height:1.45; margin:0 0 29px; max-width:34ch }
+.badge { display:inline-flex; background:#ffffff23; border:1px solid #ffffff49; padding:4px 10px; font-weight:750; text-transform:uppercase; font-size:10px; letter-spacing:.12em; border-radius:50px }
+.launch h2 { font-size:clamp(23px,1.82vw,30px); line-height:1.12; letter-spacing:-.04em; margin:16px 0 8px; font-weight:800 }
+.launch h2 span { display:block; margin-top:5px; font-weight:650; font-size:17px; letter-spacing:-.015em }
+.launch p { color:inherit; font-size:15px; line-height:1.45; margin:0 0 22px; max-width:45ch }
 .edge { align-items:center; margin-top:auto; font-size:13px; font-weight:650 }
 .edge span { display:flex; align-items:center; gap:6px }
 .edge svg { width:16px; height:16px; transition:transform .18s }
@@ -50,15 +53,13 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
   .launch:hover { transform:translateY(-3px); box-shadow:0 13px 25px #0f24312a }
   .launch:hover .edge svg { transform:translateX(4px) }
 }
-#home.on ~ #rules { display:block; padding-top:30px }
-#home.on ~ #rules .back { display:none }
+
 #rules h2 { font-size:24px; letter-spacing:-.035em; margin:0 0 12px }
 #rules .rules { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:rule }
 #rules .rules > div { background:#ffffffef; position:relative; counter-increment:rule; padding:18px 18px 18px 61px; font-size:14px; color:#4b5c74; line-height:1.44; border-radius:17px; border:1px solid #e0e6ef; box-shadow:0 3px 9px #294a7106 }
 #rules .rules > div::before { content:counter(rule,decimal-leading-zero); color:#344b70; font-size:13px; font-weight:750; position:absolute; left:16px; top:17px; background:#edf2fa; width:32px; height:32px; border-radius:11px; display:grid; place-items:center }
 #rules b { display:block; font-size:16px; margin-bottom:3px; letter-spacing:-.015em; color:var(--ink) }
-@media(max-width:1100px) {
-  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media(max-width:1230px) {
   .launch p { max-width:45ch; margin-bottom:20px }
   .launch h2 { margin-top:17px }
   .symbol-box { width:50px; height:50px; border-radius:16px }
@@ -75,6 +76,7 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
   #sections a { flex:1 }
 }
 @media(max-width:990px) {
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .overview { grid-template-columns:1fr; gap:18px }
   .metrics > div { padding:14px 4px }
   .metrics strong { font-size:23px }
@@ -82,7 +84,7 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
 @media(max-width:640px) {
   :root { scroll-padding-top:146px }
   .mast { padding:12px 0; row-gap:10px }
-  #sections a { font-size:11px; padding:6px 0; flex-direction:column; gap:3px; line-height:1.3; min-height:52px }
+  #sections a { font-size:clamp(9px,2.5vw,11px); padding:6px 0; flex-direction:column; gap:3px; line-height:1.3; min-height:52px }
   #sections .symbol { width:19px; height:19px }
   #out { padding:7px 13px; font-size:13px }
   #home { padding-top:15px }
@@ -96,6 +98,7 @@ body { color:var(--ink); background:radial-gradient(ellipse 68% 540px at 0 0,#d6
   .cap { grid-row:1/3 }
   .symbol-box { width:46px; height:46px; border-radius:15px }
   .badge { display:none }
+  .launch h2 span { font-size:15px }
   .launch h2 { margin:1px 0 5px; font-size:22px }
   .launch p { font-size:14px; margin:0 0 14px }
   .edge { grid-column:2 }
